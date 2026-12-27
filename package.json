@@ -1,0 +1,10 @@
+{
+  "name": "drama-live-tizen",
+  "appName": "Drama Live (Web)",
+  "version": "1.0.0",
+  "description": "Unofficial Drama Live web launcher",
+  "packageType": "mods",
+  "websiteURL": "https://web.dramalive.app",
+  "main": "main.js",
+  "keys": ["ColorF1Green"]
+}
