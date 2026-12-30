@@ -1,7 +1,7 @@
 {
   "name": "drama-live-tizen",
-  "appName": "Drama Live (Remote Test)",
-  "version": "1.0.2",
+  "appName": "Drama Live (Remote Check)",
+  "version": "1.0.3",
   "description": "Unofficial Drama Live web launcher",
   "packageType": "mods",
   "websiteURL": "https://web.dramalive.app",
@@ -9,5 +9,5 @@
   "keys": [
     "ColorF1Green"
   ],
-  "evaluateScriptOnDocumentStart": true
+  "evaluateScriptOnDocumentStart": false
 }
