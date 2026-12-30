@@ -1,5 +1,7 @@
 (function () {
-  // Remote pointer enabled by default; green toggles pointer mode.
+  // Remote pointer diagnostic v1.0.2.
+  if (window.__dramaRemote102) return;
+  window.__dramaRemote102 = true;
   var active = true;
   var x = window.innerWidth / 2;
   var y = window.innerHeight / 2;
@@ -10,6 +12,10 @@
     'pointer-events:none;z-index:2147483647;display:block;' +
     'transform:translate(-50%,-50%);box-shadow:0 0 8px black;';
 
+  var status = document.createElement('div');
+  status.textContent = 'REMOTE 1.0.2 READY';
+  status.style.cssText = 'position:fixed!important;top:14px!important;left:14px!important;z-index:2147483647!important;background:#111!important;color:#fff!important;padding:8px 14px!important;font:18px sans-serif!important;pointer-events:none!important;';
+  var statusUntil = Date.now() + 15000;
   function update() {
     x = Math.max(1, Math.min(window.innerWidth - 1, x));
     y = Math.max(1, Math.min(window.innerHeight - 1, y));
@@ -19,8 +25,12 @@
   }
 
   function mount() {
-    if (!document.documentElement) return;
-    if (!cursor.parentNode) document.documentElement.appendChild(cursor);
+    var root = document.body || document.documentElement;
+    if (!root) return;
+    if (cursor.parentNode !== root) root.appendChild(cursor);
+    if (Date.now() < statusUntil) {
+      if (status.parentNode !== root) root.appendChild(status);
+    } else if (status.parentNode) status.parentNode.removeChild(status);
     update();
   }
 
@@ -29,6 +39,8 @@
     document.addEventListener('DOMContentLoaded', mount);
   }
   window.addEventListener('resize', update);
+  window.addEventListener('load', mount);
+  setInterval(mount, 500);
 
   function selectAtCursor() {
     var el = document.elementFromPoint(x, y);
@@ -68,6 +80,8 @@
     var down = k === 40 || key === 'ArrowDown' || key === 'Down';
     var ok = k === 13 || key === 'Enter' || key === 'OK' || key === 'Select';
     if (!(left || up || right || down || ok)) return;
+    status.textContent = 'REMOTE KEY ' + (key || k);
+    statusUntil = Date.now() + 2500;
     e.preventDefault();
     e.stopImmediatePropagation();
     if (left) x -= 35;
